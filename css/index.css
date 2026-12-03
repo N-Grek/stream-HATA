@@ -1,0 +1,218 @@
+/* =========================================
+   ПАЛИТРА: только 3 цвета
+   ========================================= */
+:root {
+    --black: #000000;
+    --white: #EFF7FC;
+    --yellow: #DDFF00;
+    --shadow: 8px 8px 0 var(--black);
+    --shadow-y: 8px 8px 0 var(--yellow);
+    --shadow-w: 8px 8px 0 var(--white);
+}
+
+/* =========================================
+   RESET + БАЗА
+   ========================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'JetBrains Mono', monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px 0;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   КОНТЕЙНЕР
+   ========================================= */
+.hero {
+    width: 100%;
+    max-width: 1100px;
+    text-align: center;
+    padding-bottom: 60px;
+}
+
+/* =========================================
+   ВЕРХНИЙ БЕЙДЖ
+   ========================================= */
+.top-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 3px solid var(--white);
+    padding: 8px 16px;
+    margin-bottom: 40px;
+    font-size: 0.85em;
+    letter-spacing: 1px;
+    transform: rotate(-1deg);
+}
+
+.live-dot {
+    width: 12px;
+    height: 12px;
+    background: var(--yellow);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--yellow);
+    animation: blink 1.2s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+}
+
+.live-label {
+    background: var(--yellow);
+    color: var(--black);
+    font-weight: 700;
+    padding: 2px 8px;
+}
+
+.tag-text {
+    color: var(--white);
+    opacity: 0.8;
+}
+
+/* =========================================
+   ЗАГОЛОВОК
+   ========================================= */
+.main-title {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 900;
+    font-size: clamp(4rem, 15vw, 12rem);
+    line-height: 0.85;
+    letter-spacing: -3px;
+    color: var(--white);
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    text-shadow: 8px 8px 0 var(--yellow);
+}
+
+.subtitle {
+    font-size: clamp(0.95rem, 2.5vw, 1.25rem);
+    max-width: 600px;
+    margin: 0 auto 60px;
+    line-height: 1.6;
+    color: var(--white);
+}
+
+.hl-yellow {
+    background: var(--yellow);
+    color: var(--black);
+    padding: 1px 8px;
+    font-weight: 700;
+}
+
+/* =========================================
+   КНОПКА "НАЧАТЬ"
+   ========================================= */
+/* =========================================
+   КНОПКА "НАЧАТЬ" (БОЛЬШАЯ)
+   ========================================= */
+.start-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 30px;
+    background: var(--yellow);
+    color: var(--black);
+    border: 5px solid var(--black);
+    padding: 45px 80px;
+    text-decoration: none;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 900;
+    box-shadow: 12px 12px 0 var(--black);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transform: rotate(-1.5deg);
+    min-width: 500px;
+    justify-content: center;
+}
+
+.start-btn:hover {
+    transform: rotate(0deg) translate(-6px, -6px);
+    box-shadow: 18px 18px 0 var(--black);
+}
+
+.btn-num {
+    font-size: 1.3rem;
+    opacity: 0.55;
+}
+
+.btn-text {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    text-transform: uppercase;
+    letter-spacing: 6px;
+}
+
+.btn-arrow {
+    font-size: 3.5rem;
+    transition: transform 0.25s ease;
+}
+
+.start-btn:hover .btn-arrow {
+    transform: translateX(15px);
+}
+
+/* =========================================
+   БЕГУЩАЯ СТРОКА
+   ========================================= */
+.marquee {
+    width: 100vw;
+    background: var(--yellow);
+    color: var(--black);
+    border-top: 4px solid var(--black);
+    border-bottom: 4px solid var(--black);
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 14px 0;
+    margin-top: auto;
+}
+
+.marquee-track {
+    display: inline-block;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    animation: scroll 22s linear infinite;
+}
+
+.marquee-track span {
+    padding-right: 40px;
+}
+
+@keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* =========================================
+   АДАПТИВ
+   ========================================= */
+@media (max-width: 700px) {
+    .main-title {
+        text-shadow: 4px 4px 0 var(--yellow);
+    }
+    .start-btn {
+        padding: 30px 40px;
+        min-width: 320px;
+        gap: 20px;
+    }
+    .btn-text {
+        font-size: 2rem;
+        letter-spacing: 3px;
+    }
+    .btn-arrow {
+        font-size: 2.5rem;
+    }
+}

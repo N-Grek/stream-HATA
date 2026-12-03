@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Своя игра</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/select-game.css">
+    <link rel="stylesheet" href="game1.css">
+</head>
+<body>
+    <main class="game-hall">
+
+        <!-- Верхний бейдж -->
+        <div class="top-tag">
+            <span class="live-dot"></span>
+            <span class="live-label">LIVE</span>
+            <span class="tag-text">// СВОЯ ИГРА // 5 КАТЕГОРИЙ // 30 ВОПРОСОВ //</span>
+        </div>
+
+        <!-- Заголовок -->
+        <h1 class="game-title">СВОЯ<br>ИГРА</h1>
+
+        <!-- Табло команд -->
+        <div class="team-scoreboard" id="team-scoreboard"></div>
+
+        <!-- Игровое поле -->
+        <div class="game-board">
+            <div class="questions-grid">
+                <!-- Категория 1 -->
+                <div class="category-row">
+                    <div class="category-name card-black">Категория 1</div>
+                    <div class="question-cell card-yellow" data-category="1" data-points="100">100</div>
+                    <div class="question-cell card-yellow" data-category="1" data-points="200">200</div>
+                    <div class="question-cell card-yellow" data-category="1" data-points="300">300</div>
+                    <div class="question-cell card-yellow" data-category="1" data-points="400">400</div>
+                    <div class="question-cell card-white" data-category="1" data-points="500">500</div>
+                    <div class="question-cell card-white" data-category="1" data-points="1000">1000</div>
+                </div>
+
+                <!-- Категория 2 -->
+                <div class="category-row">
+                    <div class="category-name card-black">Категория 2</div>
+                    <div class="question-cell card-yellow" data-category="2" data-points="100">100</div>
+                    <div class="question-cell card-yellow" data-category="2" data-points="200">200</div>
+                    <div class="question-cell card-yellow" data-category="2" data-points="300">300</div>
+                    <div class="question-cell card-yellow" data-category="2" data-points="400">400</div>
+                    <div class="question-cell card-white" data-category="2" data-points="500">500</div>
+                    <div class="question-cell card-white" data-category="2" data-points="1000">1000</div>
+                </div>
+
+                <!-- Категория 3 -->
+                <div class="category-row">
+                    <div class="category-name card-black">Категория 3</div>
+                    <div class="question-cell card-yellow" data-category="3" data-points="100">100</div>
+                    <div class="question-cell card-yellow" data-category="3" data-points="200">200</div>
+                    <div class="question-cell card-yellow" data-category="3" data-points="300">300</div>
+                    <div class="question-cell card-yellow" data-category="3" data-points="400">400</div>
+                    <div class="question-cell card-white" data-category="3" data-points="500">500</div>
+                    <div class="question-cell card-white" data-category="3" data-points="1000">1000</div>
+                </div>
+
+                <!-- Категория 4 -->
+                <div class="category-row">
+                    <div class="category-name card-black">Категория 4</div>
+                    <div class="question-cell card-yellow" data-category="4" data-points="100">100</div>
+                    <div class="question-cell card-yellow" data-category="4" data-points="200">200</div>
+                    <div class="question-cell card-yellow" data-category="4" data-points="300">300</div>
+                    <div class="question-cell card-yellow" data-category="4" data-points="400">400</div>
+                    <div class="question-cell card-white" data-category="4" data-points="500">500</div>
+                    <div class="question-cell card-white" data-category="4" data-points="1000">1000</div>
+                </div>
+
+                <!-- Категория 5 -->
+                <div class="category-row">
+                    <div class="category-name card-black">Категория 5</div>
+                    <div class="question-cell card-yellow" data-category="5" data-points="100">100</div>
+                    <div class="question-cell card-yellow" data-category="5" data-points="200">200</div>
+                    <div class="question-cell card-yellow" data-category="5" data-points="300">300</div>
+                    <div class="question-cell card-yellow" data-category="5" data-points="400">400</div>
+                    <div class="question-cell card-white" data-category="5" data-points="500">500</div>
+                    <div class="question-cell card-white" data-category="5" data-points="1000">1000</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Кнопка назад -->
+        <a href="../../select-game.html" class="back-btn">
+            <span class="btn-arrow">←</span>
+            <span class="btn-text">НАЗАД К ВЫБОРУ</span>
+        </a>
+
+        <!-- Модальное окно с вопросом -->
+        <div id="question-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <div class="modal-header">
+                    <h2 id="modal-category">Категория</h2>
+                    <span id="modal-points" class="points-display">100</span>
+                </div>
+
+                <!-- Индикатор команды -->
+                <div class="modal-team-indicator">
+                    <span class="team-label">Отвечает:</span>
+                    <span class="team-color-dot" id="modal-team-dot"></span>
+                    <strong id="modal-team-name">Красная команда</strong>
+                </div>
+
+                <!-- Таймер -->
+                <div id="timer-container" class="timer-container hidden">
+                    <div id="timer-phase" class="timer-phase">⏳ Чтение вопроса...</div>
+                    <div id="timer-display" class="timer-display">5</div>
+                    <div id="timer-bar" class="timer-bar">
+                        <div id="timer-bar-fill" class="timer-bar-fill"></div>
+                    </div>
+                </div>
+
+                <div class="modal-body">
+                    <p id="modal-question" class="question-text">Текст вопроса появится здесь</p>
+                    <p id="modal-answer" class="answer-text hidden">Ответ на вопрос</p>
+                </div>
+
+                <div class="modal-footer">
+                    <button id="show-answer-btn" class="btn">Показать ответ</button>
+                    <button id="correct-btn" class="btn btn-correct">✓ Верно</button>
+                    <button id="wrong-btn" class="btn btn-wrong">✗ Неверно</button>
+                    <button id="skip-btn" class="btn btn-skip">⏭ Пропустить</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Бегущая строка -->
+    <div class="marquee">
+        <div class="marquee-track">
+            <span>★ КРАСНАЯ ★ СИНЯЯ ★ ЖЁЛТАЯ ★ ЗЕЛЁНАЯ ★ ФИОЛЕТОВАЯ ★ ВЫБИРАЙ ВОПРОС ★ ЗАРАБАТЫВАЙ ОЧКИ ★</span>
+            <span>★ КРАСНАЯ ★ СИНЯЯ ★ ЖЁЛТАЯ ★ ЗЕЛЁНАЯ ★ ФИОЛЕТОВАЯ ★ ВЫБИРАЙ ВОПРОС ★ ЗАРАБАТЫВАЙ ОЧКИ ★</span>
+        </div>
+    </div>
+
+    <script src="game1.js"></script>
+</body>
+</html> 
